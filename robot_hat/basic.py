@@ -1,5 +1,11 @@
 # -*- coding: utf-8 -*-
 #!/usr/bin/env python3
+"""Basic utilities used across robot_hat classes.
+
+This module provides the `_Basic_class` base which configures
+lightweight logging helpers used throughout the package.
+"""
+
 import logging
 import time
 

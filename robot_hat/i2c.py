@@ -1,4 +1,12 @@
 #!/usr/bin/env python3
+"""I2C helper wrapper with retry logic.
+
+Provides the `I2C` class which adds robust read/write helpers on top of
+`smbus2.SMBus` and exposes convenience methods such as `scan`, `write`,
+and `mem_read`/`mem_write`. A small retry decorator is used to handle
+intermittent OSError conditions seen on some platforms.
+"""
+
 from .basic import _Basic_class
 from .utils import run_command
 from smbus2 import SMBus

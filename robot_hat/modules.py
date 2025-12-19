@@ -1,4 +1,12 @@
 #!/usr/bin/env python3
+"""Common higher-level modules (sensors and actuators).
+
+This module contains small device wrappers such as `Ultrasonic`,
+`ADXL345`, `RGB_LED`, `Buzzer`, `Grayscale_Module` and others that are
+convenience classes built upon the lower-level `Pin`, `PWM`, and `ADC`
+interfaces.
+"""
+
 from .pin import Pin
 from .pwm import PWM
 from .adc import ADC

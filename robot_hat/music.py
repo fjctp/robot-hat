@@ -1,4 +1,11 @@
 #!/usr/bin/env python3
+"""Audio utilities: play sounds, music and generate tones.
+
+Provides the `Music` class for playing music files, sound effects and
+generating tones programmatically. It uses `pygame` for file playback
+and `pyaudio` for tone generation.
+"""
+
 from .basic import _Basic_class
 import time
 import threading

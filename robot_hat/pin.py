@@ -1,4 +1,11 @@
 #!/usr/bin/env python3
+"""GPIO pin abstraction used by robot_hat.
+
+Wraps `gpiozero` pin primitives to provide a consistent interface for
+the rest of the library (`Pin`), including pull modes, IRQ support and
+named board pins.
+"""
+
 from .basic import _Basic_class
 import gpiozero  # https://gpiozero.readthedocs.io/en/latest/installing.html
 from gpiozero import OutputDevice, InputDevice, Button

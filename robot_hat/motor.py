@@ -1,4 +1,11 @@
 #!/usr/bin/env python3
+"""Motor control helpers for DC motors and higher-level motor groups.
+
+This module exposes `Motor` for single motor control (supporting
+different driver modes) and `Motors` for managing paired drive motors
+with persistent configuration via `fileDB`.
+"""
+
 from .basic import _Basic_class
 from .pwm import PWM
 from .pin import Pin
