@@ -1,6 +1,19 @@
+"""Detect and expose information about the attached Robot HAT.
+
+This module probes the device-tree for known HAT UUIDs and exposes a
+`Devices` helper that populates fields like `name`, `product_id`,
+`vendor`, `spk_en` (speaker enable pin) and `motor_mode`.
+"""
+
 import os
 
+
 class Devices():
+    """Representation of detected HAT device and related properties.
+
+    The constructor searches `/proc/device-tree/` for a supported HAT
+    UUID and reads product metadata when available.
+    """
     HAT_DEVICE_TREE = "/proc/device-tree/"
     HAT_UUIDs = [
         "9daeea78-0000-076e-0032-582369ac3e02", # robothat5 1902v50
@@ -41,6 +54,8 @@ class Devices():
                             hat_path = f"/proc/device-tree/{file}"
                             break
 
+        # If a compatible HAT is found, read product metadata from the
+        # device-tree and map device-specific configuration values.
         if hat_path is not None:
             with open(f"{hat_path}/product", "r") as f:
                 self.name = f.read()

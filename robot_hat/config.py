@@ -1,3 +1,10 @@
+"""Simple INI-like config file reader/writer utility.
+
+`Config` provides a minimal API to read and write configuration files
+with section headers and key=value pairs. It preserves comments and
+existing layout when writing back changes.
+"""
+
 import os
 from time import sleep
 
